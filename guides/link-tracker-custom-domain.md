@@ -165,6 +165,53 @@ Send yourself a test template that uses the custom domain link tracker and check
 
 ---
 
+## Open Links in Your App
+
+By default a tap on a link opens the phone's browser. If you have a mobile app, links on your custom domain can open **your app directly** instead (iOS universal links and Android app links). Two things have to agree: your domain names the app, and the app names your domain.
+
+**1. Tell Heltar which apps (dashboard).**
+
+In **Settings → Template Link Tracker**, under **Open links in your app**:
+
+- Enter your main website and click **Copy from my website**. If your website already opens your app, its apps are listed with their store names; remove the ones these links should not open.
+- Or click **Add manually** and enter the iOS App ID (`<Team ID>.<bundle ID>`, e.g. `ABCDE12345.com.yourbrand.app`) and the Android package name with the SHA-256 fingerprint of its signing certificate.
+- Click **Register Domain** to save.
+
+Once Heltar support has confirmed the domain as yours (ask in the same thread as the domain setup), it serves the two files Apple and Google check:
+
+```
+https://links.yourbrand.com/.well-known/apple-app-site-association
+https://links.yourbrand.com/.well-known/assetlinks.json
+```
+
+**2. Add the domain to your app (your app developers).**
+
+iOS: in Xcode, open **Signing & Capabilities** and add this under **Associated Domains**:
+
+```
+applinks:links.yourbrand.com
+```
+
+Android: add this to the activity that opens links, in `AndroidManifest.xml`:
+
+```xml
+<intent-filter android:autoVerify="true">
+  <action android:name="android.intent.action.VIEW" />
+  <category android:name="android.intent.category.DEFAULT" />
+  <category android:name="android.intent.category.BROWSABLE" />
+  <data android:scheme="https" android:host="links.yourbrand.com" />
+</intent-filter>
+```
+
+The change takes effect once an app version with it is released and installed.
+
+> [!IMPORTANT]
+> The app receives the short link (e.g. `https://links.yourbrand.com/aB3xY9`), not the final page. It must request that link and follow the redirect to find the page to show. That request is also what counts the click.
+
+**Does a subdomain need its own entry?** Yes. Matching is by exact host: `links.yourbrand.com` has to be listed itself, even if the app already lists `yourbrand.com`. The exception is an app that lists a wildcard such as `*.yourbrand.com`: it already covers every subdomain, and Android then checks the `assetlinks.json` of the parent domain rather than of the link domain.
+
+---
+
 ## FAQ
 
 **Will this affect my website or email?**

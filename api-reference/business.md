@@ -849,10 +849,22 @@ description: Serve tracked links from your own branded domain instead of the def
 ## Body Parameters
 
 - customDomainForRedirection: string [required] - Full origin of your link domain including scheme, e.g. `https://links.acme.com`. Pass `""` to clear
+- appLinks: object - The apps that links on this domain open in directly, instead of the browser: `iosAppIds` (each `<Team ID>.<bundle ID>`) and `android` (each `{ "packageName", "sha256CertFingerprints" }`, the fingerprints being the SHA-256 of the app's signing certificates). Replaces the stored list; leave it out to keep the list as it is. See [Open Links in Your App](/docs/guides/link-tracker-custom-domain#open-links-in-your-app)
 
 ```request
 {
-  "customDomainForRedirection": "https://links.acme.com"
+  "customDomainForRedirection": "https://links.acme.com",
+  "appLinks": {
+    "iosAppIds": ["ABCDE12345.com.acme.app"],
+    "android": [
+      {
+        "packageName": "com.acme.app",
+        "sha256CertFingerprints": [
+          "14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"
+        ]
+      }
+    ]
+  }
 }
 ```
 
