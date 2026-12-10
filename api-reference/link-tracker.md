@@ -286,6 +286,101 @@ curl -X GET "{{API_URL}}/v1/link-tracker?limit=100&cursor=98764" \
 
 ---
 
+## Link Domains
+
+Set up your own branded link domain over the API instead of the dashboard. The flow is the same as in the [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain) guide: register the domain, add the DNS record the list returns, and poll the list until the domain is `live`.
+
+:::api
+method: POST
+endpoint: /v1/link-tracker/domains
+title: Register a Link Domain
+description: Register a subdomain you own as a link domain for your account. Nothing changes for your links until the domain is live.
+
+## Body Parameters
+
+- domain: string [required] - The subdomain, with or without `https://`, e.g. `links.yourbrand.com`. A main domain such as `yourbrand.com` is refused
+
+```request
+{
+  "domain": "links.yourbrand.com"
+}
+```
+
+## Response
+
+```response
+{
+  "message": "Add the DNS record shown for this domain to finish its setup.",
+  "data": {
+    "host": "links.yourbrand.com",
+    "status": "pending"
+  }
+}
+```
+
+:::
+
+`status` is `live` when the domain is already set up for your account; it can then be saved with [Set Custom Domain for Tracked Links](/docs/api/business). A business may register 10 domains per 15 minutes, and an account holds up to 5 domains.
+
+:::api
+method: GET
+endpoint: /v1/link-tracker/domains
+title: List Link Domains
+description: List your account's link domains with the DNS record each one needs. Each call also re-checks the pending domains, so polling this endpoint is what moves a domain to live.
+
+## Response
+
+```response
+{
+  "message": "Link domains fetched successfully",
+  "data": {
+    "enabled": true,
+    "domains": [
+      {
+        "id": 12,
+        "host": "links.yourbrand.com",
+        "status": "pending",
+        "record": {
+          "name": "links.yourbrand.com",
+          "value": "links.example-tracker.com",
+          "found": false
+        },
+        "inUse": false
+      }
+    ]
+  }
+}
+```
+
+:::
+
+### Link Domain Fields
+
+- `data.enabled`: `false` on deployments where domains are set up through support; the list is then empty
+- `data.domains[].status`: `pending` (waiting for your DNS record, or for the TLS certificate that follows it), `live` (links on it work) or `failed` (the setup made no progress for 72 hours, most often because the record was not found, or the certificate could not be issued; register the domain again to retry)
+- `data.domains[].record`: the CNAME record to add, which points your domain to the link tracker. `found` turns `true` once it is seen in your DNS; the certificate is then issued automatically and the domain turns `live` a few minutes later
+- `data.domains[].inUse`: whether the business making the request sends its links on this domain
+
+When a domain turns `live`, the business that registered it starts using it for its links. Poll no faster than every few seconds: a business may read the list 300 times per 15 minutes.
+
+:::api
+method: DELETE
+endpoint: /v1/link-tracker/domains/{id}
+title: Remove a Link Domain
+description: Remove a domain that is not live, for example a mistyped one. A live domain is in links you already sent, so it is removed through support.
+
+## Response
+
+```response
+{
+  "message": "Domain removed."
+}
+```
+
+:::
+
+---
+
 ## Errors
 
 | Status | When                                                                                                                                                             |

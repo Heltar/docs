@@ -844,7 +844,7 @@ The message reads `Successfully link tracking disabled!` when you pass `false`.
 method: PUT
 endpoint: /v1/business/custom-domain-for-redirection
 title: Set Custom Domain for Tracked Links
-description: Serve tracked links from your own branded domain instead of the default one. Send an empty string to go back to the default domain.
+description: Serve tracked links from your own branded domain instead of the default one. The domain must already be live for your account (see the guide below); any other domain is refused. Send an empty string to go back to the default domain.
 
 ## Body Parameters
 
@@ -888,7 +888,7 @@ curl -X PUT "{{API_URL}}/v1/business/custom-domain-for-redirection" \
 ```
 
 > [!IMPORTANT]
-> Setting the domain here is only half the job. The domain also has to point at the link tracker (DNS plus certificate) before links on it resolve. Follow the [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain) guide for the full setup.
+> A domain has to be set up before it can be saved here: registered, pointed at the link tracker and given a certificate. Follow the [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain) guide, or use the [link domain endpoints](/docs/api/link-tracker#link-domains) to do the same over the API.
 
 ---
 

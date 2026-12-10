@@ -15,22 +15,19 @@ https://links.yourbrand.com/aB3xY9
 
 Branded links look more trustworthy to your customers, which typically improves click-through rates.
 
-Setting this up is a short back-and-forth between you and the Heltar team. This guide walks through the whole process — what you need to prepare, what we'll send you, and the DNS mistakes to avoid so it works on the first try.
+You set this up yourself from the dashboard: register the domain, add one DNS record, and the domain goes live on its own a few minutes after the record is found. This guide walks through it, including the DNS mistakes to avoid so it works on the first try.
 
 ---
 
 ## How the Process Works
 
-| Step | Who    | What happens                                                                  |
-| ---- | ------ | ----------------------------------------------------------------------------- |
-| 1    | You    | Choose a subdomain and send it to us                                          |
-| 2    | Heltar | We send you one CNAME record (Name + Value) for the TLS certificate           |
-| 3    | You    | Add that CNAME record in your DNS                                             |
-| 4    | Heltar | We confirm the certificate is issued and send you the Heltar endpoint address |
-| 5    | You    | Point your subdomain to that address with a second CNAME record               |
-| 6    | You    | Register the domain in the Heltar dashboard and start using it in templates   |
+| Step | Where     | What happens                                                                 |
+| ---- | --------- | ---------------------------------------------------------------------------- |
+| 1    | Dashboard | Register your subdomain under **Settings → Template Link Tracker**           |
+| 2    | Your DNS  | Add the CNAME record the dashboard shows                                     |
+| 3    | Dashboard | The status moves to **Live** by itself and your links start using the domain |
 
-End to end this usually takes less than a day. The longest waits are DNS propagation (minutes to a few hours) and certificate issuance (usually under an hour once the record is correct).
+Once the record is visible in DNS, the domain is live within a few minutes. The wait is mostly DNS propagation (minutes to a few hours).
 
 ---
 
@@ -50,108 +47,94 @@ Why a subdomain?
 - Root domains technically can't have CNAME records (a DNS standard limitation), and this setup requires CNAMEs.
 - A dedicated subdomain means **zero impact** on your website, email, or anything else on your domain.
 
-**2. Make sure the subdomain is unused.**
+**2. Make sure the domain exists and the subdomain is unused.**
 
-The subdomain must not already have any DNS records (A, AAAA, or CNAME). If it currently points somewhere, pick a different name.
+The domain itself must be registered (bought) already. The subdomain must not already have any DNS records (A, AAAA, or CNAME). If it currently points somewhere, pick a different name.
 
 **3. Know who manages your DNS.**
 
-You'll need to add two DNS records during this process. Make sure you (or your IT/dev team) can log in to wherever your domain's DNS is managed — GoDaddy, Cloudflare, Namecheap, Route 53, your hosting provider, etc.
+You'll add one DNS record. Make sure you (or your IT/dev team) can log in to wherever your domain's DNS is managed — GoDaddy, Cloudflare, Namecheap, Route 53, your hosting provider, etc.
 
 ---
 
-## Step 1: Send Us Your Subdomain
+## Step 1: Register the Domain
 
-Email or message your Heltar point of contact (or [support@heltar.com](mailto:support@heltar.com)) with the subdomain you've chosen, e.g.:
+1. In the dashboard, go to **Settings → Template Link Tracker**
+2. Make sure the link tracking toggle is **ON**
+3. Enter your subdomain, e.g. `https://links.yourbrand.com`
+4. Click **Register Domain**
 
-> "We'd like to set up `links.yourbrand.com` as our custom link tracker domain."
+The domain appears below the form with the status **Waiting for DNS** and the CNAME record to add, with a copy button for its **Name** and **Value**.
+
+Nothing changes for your links yet: they keep going out as before until the domain is live.
+
+> [!NOTE]
+> Mistyped the domain? Click **Remove domain** and register the right one. A domain can be registered to one account only; if yours shows as registered to another account, contact [support@heltar.com](mailto:support@heltar.com).
 
 ---
 
-## Step 2: Add the Certificate Verification Record
+## Step 2: Add the DNS Record
 
-We'll reply with **one CNAME record** that proves you control the domain, so a TLS certificate can be issued for it (this is what makes your links load over `https://` with a valid padlock). It will look something like:
+Add the record in your DNS provider's dashboard, exactly as shown. It points your domain to the link tracker and looks something like:
 
-| Field     | Example value                                           |
-| --------- | ------------------------------------------------------- |
-| **Type**  | CNAME                                                   |
-| **Name**  | `_3f9a2b1c8d7e6f5a.links.yourbrand.com`                 |
-| **Value** | `_9x8y7z6w5v4u3t2s.xyzvalidations.acm-validations.aws.` |
+| Field     | Example value                                         |
+| --------- | ----------------------------------------------------- |
+| **Type**  | CNAME                                                 |
+| **Name**  | `links.yourbrand.com` (often entered as just `links`) |
+| **Value** | the address shown in the dashboard                    |
 
-Add this record in your DNS provider's dashboard, then let us know it's done.
+The TLS certificate (what makes your links load over `https://` with a valid padlock) is issued automatically once the record is found. There is no second record to add.
 
 > [!IMPORTANT]
-> **Do not delete this record after setup is complete.** The certificate renews automatically every year, and renewal re-checks this same record. If it's removed, your links will eventually break with a certificate error.
+> **Do not delete the record after setup is complete.** Your links are served through it, and the certificate renews through it every year. If it's removed, your links stop working.
 
 ### Common Mistakes to Avoid
 
 These cause almost all setup delays. Please double-check each one:
 
 **1. Duplicating your domain in the Name field.**
-Most DNS providers (GoDaddy, Namecheap, Hostinger, etc.) automatically append your domain to whatever you type in the Name field. If we send you the name `_3f9a2b1c8d7e6f5a.links.yourbrand.com`, you usually need to enter only:
+Most DNS providers (GoDaddy, Namecheap, Hostinger, etc.) automatically append your domain to whatever you type in the Name field. If the dashboard shows the name `links.yourbrand.com`, you usually need to enter only:
 
 ```
-_3f9a2b1c8d7e6f5a.links
+links
 ```
 
-If you paste the full name, the record becomes `_3f9a2b1c8d7e6f5a.links.yourbrand.com.yourbrand.com` — which fails silently. (Exception: some providers like AWS Route 53 do want the full name.) **After saving, check that the displayed record matches exactly the Name we sent — no more, no less.**
+If you paste the full name, the record becomes `links.yourbrand.com.yourbrand.com` — which fails silently. (Exception: some providers like AWS Route 53 do want the full name.) **After saving, check that the displayed record matches exactly the Name in the dashboard — no more, no less.**
 
-**2. Cloudflare users: turn the proxy OFF for these records.**
-If your DNS is on Cloudflare, the record must be **DNS only** (grey cloud ☁️), not **Proxied** (orange cloud 🟠). Click the cloud icon to toggle it. A proxied record hides the real value and blocks both certificate verification and the final link setup.
+**2. Cloudflare users: turn the proxy OFF for this record.**
+If your DNS is on Cloudflare, the record must be **DNS only** (grey cloud ☁️), not **Proxied** (orange cloud 🟠). Click the cloud icon to toggle it. A proxied record hides the real value and blocks both the certificate and the link setup.
 
 **3. Wrong record type.**
 It must be a **CNAME** record — not TXT, not A. If your provider asks for an IP address, you've selected the wrong type.
 
-**4. Copy-paste errors.**
-Copy the Name and Value exactly as we send them — watch out for trailing spaces, missing characters, or your email client breaking the value across lines. If your DNS provider rejects the trailing dot (`.`) at the end of the Value, it's safe to remove just that final dot.
+**4. Using "forwarding" or "redirect" instead of a CNAME.**
+Many registrars offer "Domain Forwarding" or "URL Redirect" — that is **not** the same as a CNAME record and will not work.
 
-**5. Not waiting for propagation.**
-DNS changes take anywhere from a few minutes to a few hours to become visible (rarely up to 24–48 hours, depending on your provider). You can check whether your record is live at [dnschecker.org](https://dnschecker.org) — select **CNAME**, enter the record Name, and verify the Value we sent shows up.
+**5. Other records on the same subdomain.**
+The subdomain should have exactly one record: this CNAME. Remove any other A/AAAA/CNAME records on it if your provider allowed you to create them.
 
-Once the record is visible, the certificate is typically issued within the hour. We'll confirm when it's done.
+**6. Copy-paste errors.**
+Use the copy buttons. Watch out for trailing spaces or missing characters. If your DNS provider rejects the trailing dot (`.`) at the end of a Value, it's safe to remove just that final dot.
 
----
-
-## Step 3: Point Your Subdomain to Heltar
-
-After the certificate is issued, we'll send you the **Heltar endpoint address** — it looks something like:
-
-```
-heltar-xxxxxxxxx.ap-south-1.elb.amazonaws.com
-```
-
-Add a second CNAME record pointing your subdomain to it:
-
-| Field     | Example value                                         |
-| --------- | ----------------------------------------------------- |
-| **Type**  | CNAME                                                 |
-| **Name**  | `links.yourbrand.com` (often entered as just `links`) |
-| **Value** | the endpoint address we sent you                      |
-
-The same mistakes from Step 2 apply here — especially the domain-duplication and Cloudflare proxy issues. Two extra ones for this step:
-
-**1. Don't use your provider's "forwarding" or "redirect" feature.**
-Many registrars offer "Domain Forwarding" or "URL Redirect" — that is **not** the same as a CNAME record and will not work. It must be a plain CNAME DNS record.
-
-**2. Don't point it anywhere else.**
-The subdomain should have exactly one record: the CNAME to the Heltar endpoint. Remove any other A/AAAA/CNAME records on that same subdomain if your provider allowed you to create them.
-
-Let us know once the record is added. We'll verify that `https://links.yourbrand.com` resolves correctly with a valid certificate.
+**7. Not waiting for propagation.**
+DNS changes take anywhere from a few minutes to a few hours to become visible (rarely up to 24–48 hours, depending on your provider). You can check whether the record is live at [dnschecker.org](https://dnschecker.org) — select **CNAME**, enter the record Name, and verify the Value shows up.
 
 ---
 
-## Step 4: Register the Domain in Heltar
+## Step 3: Wait for "Live"
 
-Once we confirm everything resolves:
+Keep the settings page open, or come back to it later: it checks your DNS every few seconds while it is open (**Check now** checks at once).
 
-1. In the Heltar dashboard, go to **Settings → Template Link Tracker**
-2. Make sure the link tracking toggle is **ON**
-3. Enter your full domain with `https://` — e.g. `https://links.yourbrand.com`
-4. Click **Register Domain**
+When the record is seen it shows **Found** and the status changes to **Setting up** while the certificate is issued. A few minutes later the status changes to **Live** and the business you registered the domain from starts using it for its links. Other businesses in the same account can switch to it with **Use for this business**, then **Register Domain**.
 
-From now on, when you create a template with a URL button, the URL Type dropdown will show a **Custom domain URL link tracker** option. Select it and your shortened, trackable links will use your branded domain.
+If the setup makes no progress for 72 hours, most often because the record is not found, the status changes to **Failed**. Fix the record and click **Register Domain** again to retry; the record to add stays the same.
+
+From now on, when you create a template with a URL button, the URL Type dropdown shows a **Custom domain URL link tracker** option. Select it and your shortened, trackable links use your branded domain.
 
 See [Template Link Tracker](/docs/features/settings/communication#template-link-tracker) for how link tracking and click analytics work in general.
+
+> [!NOTE]
+> If your dashboard does not show a DNS record after you register a domain, your deployment sets domains up through support: send your subdomain to your Heltar point of contact or [support@heltar.com](mailto:support@heltar.com) and they will send you the records to add.
 
 ---
 
@@ -221,10 +204,10 @@ No. Only the specific subdomain you chose points to Heltar. Everything else on y
 No — it already serves your website, and root domains can't have CNAME records. Use a subdomain.
 
 **Can I change the domain later?**
-Yes — the same process runs again for the new subdomain. Contact support.
+Yes — register the new subdomain the same way. An account can hold up to 5 link domains. Removing a domain that is already live goes through support, because links you already sent depend on it.
 
-**The certificate was issued — can I delete the verification record now?**
-No. Keep both CNAME records permanently. The verification record is re-checked automatically at every certificate renewal; deleting it will break your links months later.
+**The domain is live — can I delete the DNS record now?**
+No. Keep the CNAME record permanently. Your links are served through it and the certificate renews through it; deleting it breaks your links.
 
 **How long until my links work?**
-Typically the same day. The pacing depends on how quickly the DNS records are added correctly and propagate.
+Typically a few minutes after the DNS record is visible. The pacing depends on how quickly the record is added correctly and propagates.

@@ -321,10 +321,10 @@ When you select **Link Tracker** or **Custom Domain Link Tracker**:
 
 A custom domain lets you use your own branded short links (e.g., `https://links.yourbrand.com/abc123`) instead of the default Heltar API domain.
 
-Setup involves a short back-and-forth with Heltar support: you choose a subdomain, add two DNS records we send you (one for the TLS certificate, one pointing the domain to Heltar), and then register the domain here. Follow the step-by-step guide: [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain).
+You set it up yourself: register a subdomain here, add the DNS record the page then shows, and the domain goes live on its own a few minutes after the record is found (its TLS certificate is issued automatically). Follow the step-by-step guide: [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain).
 
 > [!IMPORTANT]
-> The custom domain will not work until the DNS and certificate setup from the guide is complete. Register the domain in **Settings → Template Link Tracker** only after Heltar confirms the setup.
+> Your links move to the custom domain only once it shows as **Live**. Until then they keep going out as before, so registering a domain never breaks links.
 
 ---
 
