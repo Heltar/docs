@@ -158,7 +158,7 @@ In **Settings → Template Link Tracker**, under **Open links in your app**:
 
 - Enter your main website and click **Copy from my website**. If your website already opens your app, its apps are listed with their store names; remove the ones these links should not open.
 - Or click **Add manually** and enter the iOS App ID (`<Team ID>.<bundle ID>`, e.g. `ABCDE12345.com.yourbrand.app`) and the Android package name with the SHA-256 fingerprint of its signing certificate.
-- Click **Register Domain** to save.
+- Click **Save**.
 
 Once Heltar support has confirmed the domain as yours (ask in the same thread as the domain setup), it serves the two files Apple and Google check:
 
