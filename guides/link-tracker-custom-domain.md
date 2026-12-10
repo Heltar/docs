@@ -61,7 +61,7 @@ You'll add one DNS record. Make sure you (or your IT/dev team) can log in to whe
 
 1. In the dashboard, go to **Settings → Template Link Tracker**
 2. Make sure the link tracking toggle is **ON**
-3. Enter your subdomain, e.g. `https://links.yourbrand.com`
+3. Enter your subdomain, e.g. `links.yourbrand.com`
 4. Click **Register Domain**
 
 The domain appears below the form with the status **Waiting for DNS** and the CNAME record to add, with a copy button for its **Name** and **Value**.
@@ -125,7 +125,7 @@ DNS changes take anywhere from a few minutes to a few hours to become visible (r
 
 Keep the settings page open, or come back to it later: it checks your DNS every few seconds while it is open (**Check now** checks at once).
 
-When the record is seen it shows **Found** and the status changes to **Setting up** while the certificate is issued. A few minutes later the status changes to **Live** and the business you registered the domain from starts using it for its links. Other businesses in the same account can switch to it with **Use for this business**, then **Register Domain**.
+When the record is seen it shows **Found** and the status changes to **Setting up** while the certificate is issued. A few minutes later the status changes to **Live** and the business you registered the domain from starts using it for its links. Other businesses in the same account can switch to it with **Use for this business**, shown next to the domain under the domain field.
 
 If the setup makes no progress for 72 hours, most often because the record is not found, the status changes to **Failed**. Fix the record and click **Register Domain** again to retry; the record to add stays the same.
 
