@@ -125,7 +125,7 @@ DNS changes take anywhere from a few minutes to a few hours to become visible (r
 
 Keep the settings page open, or come back to it later: it checks your DNS every few seconds while it is open (**Check now** checks at once).
 
-When the record is seen it shows **Found** and the status changes to **Setting up** while the certificate is issued. A few minutes later the status changes to **Live** and the business you registered the domain from starts using it for its links. Other businesses in the same account can switch to it with **Use for this business**, shown next to the domain under the domain field.
+When the record is seen it shows **Found** and the status changes to **Setting up** while the certificate is issued. A few minutes later the status changes to **Live** and the business you registered the domain from starts using it for its links. Other businesses in the same account can move to it with **Use for this business**, shown on the domain's card under the domain field (**Switch to this domain** when they already send on another one). The domain a business sends on is marked **In use** and listed first.
 
 If the setup makes no progress for 72 hours, most often because the record is not found, the status changes to **Failed**. Fix the record and click **Register Domain** again to retry; the record to add stays the same.
 
@@ -204,7 +204,11 @@ No. Only the specific subdomain you chose points to Heltar. Everything else on y
 No — it already serves your website, and root domains can't have CNAME records. Use a subdomain.
 
 **Can I change the domain later?**
-Yes — register the new subdomain the same way. An account can hold up to 5 link domains. Removing a domain that is already live goes through support, because links you already sent depend on it.
+Yes — register the new subdomain the same way. An account can hold up to 5 link domains. To take a business off a domain, click **Stop using** on the domain's card; its links then go out on the default domain again.
+
+**Can I remove a domain that is already live?**
+
+Yes, with **Remove domain** on its card, once no business sends its links on it any more (the message names the businesses that still do; use **Stop using** in each of them first). Links you already sent on that domain stop opening when it is removed, so do this only for a domain you no longer need, and delete its DNS record afterwards. A domain that support set up for you has no **Remove domain** button; contact [support@heltar.com](mailto:support@heltar.com) for it.
 
 **The domain is live — can I delete the DNS record now?**
 No. Keep the CNAME record permanently. Your links are served through it and the certificate renews through it; deleting it breaks your links.

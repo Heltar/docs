@@ -345,7 +345,8 @@ description: List your account's link domains with the DNS record each one needs
           "value": "links.example-tracker.com",
           "found": false
         },
-        "inUse": false
+        "inUse": false,
+        "canRemove": true
       }
     ]
   }
@@ -360,6 +361,7 @@ description: List your account's link domains with the DNS record each one needs
 - `data.domains[].status`: `pending` (waiting for your DNS record, or for the TLS certificate that follows it), `live` (links on it work) or `failed` (the setup made no progress for 72 hours, most often because the record was not found, or the certificate could not be issued; register the domain again to retry)
 - `data.domains[].record`: the CNAME record to add, which points your domain to the link tracker. `found` turns `true` once it is seen in your DNS; the certificate is then issued automatically and the domain turns `live` a few minutes later
 - `data.domains[].inUse`: whether the business making the request sends its links on this domain
+- `data.domains[].canRemove`: whether the domain can be removed with the request below. `false` for a live domain that was set up through support
 
 When a domain turns `live`, the business that registered it starts using it for its links. Poll no faster than every few seconds: a business may read the list 300 times per 15 minutes.
 
@@ -367,7 +369,7 @@ When a domain turns `live`, the business that registered it starts using it for 
 method: DELETE
 endpoint: /v1/link-tracker/domains/{id}
 title: Remove a Link Domain
-description: Remove a domain that is not live, for example a mistyped one. A live domain is in links you already sent, so it is removed through support.
+description: Remove a domain. One that is not live, for example a mistyped one, is removed at once. A live domain is in links you already sent, and those stop opening once it is removed, so the request is refused with `400` while any business still sends its links on it (the message names them); save an empty `customDomainForRedirection` for each of them first. A live domain that was set up through support (`canRemove` is `false`) is removed through support. Delete the domain's DNS record after removing it.
 
 ## Response
 
