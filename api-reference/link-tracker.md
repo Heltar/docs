@@ -70,7 +70,7 @@ description: Create one short, trackable link for a destination URL.
 ## Body Parameters
 
 - destinationLink: string [required] - Full destination URL including the scheme (`http://` or `https://`)
-- hashLength: number [required] - Length of the generated short code. Letters and digits only. Also accepted as a numeric string. `8` to `12` is a good range
+- hashLength: number [required] - Length of the generated short code. Letters and digits only. A whole number from `1` to `64`, also accepted as a numeric string. `8` to `12` is a good range
 - redirectType: string - `static` (default) or `dynamic`. See How Tracked Links Work above
 
 ```request
@@ -157,7 +157,7 @@ description: Create a short, trackable link for each destination URL in one requ
 ## Body Parameters
 
 - destinationLinks: array [required] - Array of full destination URLs, each including the scheme
-- hashLength: number [required] - Length of every generated short code. Also accepted as a numeric string
+- hashLength: number [required] - Length of every generated short code. A whole number from `1` to `64`, also accepted as a numeric string
 - redirectType: string - `static` (default) or `dynamic`. Applied to every link in the request
 
 ```request
@@ -385,11 +385,11 @@ description: Remove a domain. One that is not live, for example a mistyped one, 
 
 ## Errors
 
-| Status | When                                                                                                                                                             |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 400    | `destinationLink` (or an entry in `destinationLinks`) is not a valid URL, `hashLength` is missing or not numeric, or `redirectType` is not `static` or `dynamic` |
-| 401    | Missing, invalid, expired or revoked API key                                                                                                                     |
-| 403    | The API key does not cover this endpoint. Use a Full access key, or a Read-only key for `GET /v1/link-tracker`                                                   |
-| 409    | The generated short code already exists. Retry the request, or use a longer `hashLength`                                                                         |
+| Status | When                                                                                                                                                                                 |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 400    | `destinationLink` (or an entry in `destinationLinks`) is not a valid URL, `hashLength` is missing or not a whole number from 1 to 64, or `redirectType` is not `static` or `dynamic` |
+| 401    | Missing, invalid, expired or revoked API key                                                                                                                                         |
+| 403    | The API key does not cover this endpoint. Use a Full access key, or a Read-only key for `GET /v1/link-tracker`                                                                       |
+| 409    | The generated short code already exists. Retry the request, or use a longer `hashLength`                                                                                             |
 
 Opening a short URL whose code does not exist returns `404`.
