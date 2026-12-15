@@ -218,6 +218,15 @@ Additional configuration options:
 
 ---
 
+### Phone Number and the AI Model
+
+**Settings → Bot → Share Phone Number with AI** decides whether the AI model is told each user's phone number. It applies to every bot in the organisation, text and voice, and only the account owner can change it. It is **off** for new accounts.
+
+- **Off** - The AI model is not told the number. Your functions still receive it from the platform with every call, as `business.clientWaNumber`.
+- **On** - The number is added to the bot's instructions on every AI request. Use it if a bot needs the number in its replies, or a function takes the number from the AI.
+
+A number the user types in the chat, or one your function returns, still reaches the AI model.
+
 ## Test Voice Bot
 
 Every chatbot with voice enabled has a **Test Call** button in the Voice Bot tab. Use it to validate the agent's voice, tone, and answers before publishing — without touching the chatbot flows on real customers.
