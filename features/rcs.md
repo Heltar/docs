@@ -204,7 +204,7 @@ Reply chips (`QUICK_REPLY`), URL buttons, and phone-call buttons all map across 
 
 ### RCS templates (your own, no approval step)
 
-An RCS business keeps its own templates in Heltar, on the same template endpoints a WhatsApp business uses. They are written in the RCS-native message shape (`contentMessage`: `text`, `contentInfo` or `richCard`, plus `suggestions`). Put `{{1}}`, `{{2}}`, … in any string — text, card title or description, chip label, URL, media `fileUrl`.
+An RCS business keeps its own templates in Heltar, on the same template endpoints a WhatsApp business uses. They are written in the RCS-native message shape (`contentMessage`: `text`, `contentInfo` or `richCard`, plus `suggestions`). Put `{{1}}`, `{{2}}`, … in any string — text, card title or description, chip label, URL, media `fileUrl`. In the dashboard editor, **Add Variable** puts the next one where your cursor is.
 
 | Method   | Path                                   | What it does                                 |
 | -------- | -------------------------------------- | -------------------------------------------- |
@@ -237,7 +237,7 @@ A template is unique per business by `name` + `language` (`language` defaults to
               "action": {
                 "text": "Track order",
                 "postbackData": "track_{{2}}",
-                "openUrlAction": { "url": "https://example.com/t/{{2}}" }
+                "openUrlAction": { "url": "https://example.com/t/{{1}}" }
               }
             },
             { "reply": { "text": "Talk to us", "postbackData": "support" } }
@@ -251,7 +251,55 @@ A template is unique per business by `name` + `language` (`language` defaults to
 
 Supported suggestions: `reply`, and `action` with one of `openUrlAction`, `dialAction`, `viewLocationAction`, `createCalendarEventAction`. A carousel is `richCard.carouselCard` with 2–10 `cardContents`.
 
-Send it like any template — `messageType: "template"`, `templateName`, `languageCode`, and the values in the `body` parameters, in order (`{{1}}` is the first). On an RCS business, your RCS template with that name and language is used; if there is none, the WhatsApp template of that name is rendered as described above.
+A link that ends in `{{1}}` (for example `https://example.com/t/{{1}}`) is a **dynamic link**: like a WhatsApp URL button, it takes its own value when you send. Point it at your link-tracker domain (`https://<your API or custom domain>/{{1}}`) and send the full destination URL as the value to get a short, click-tracked link.
+
+When you fetch an RCS template, `components` lists it in the WhatsApp template shape, so you can see what to fill: a `HEADER` (`IMAGE` or `VIDEO`) for the template's media, a `BODY` with its words and `{{N}}` placeholders, `BUTTONS` in order (a card's own chips first, then the message's chips), and for a carousel a `CAROUSEL` with each card's media and buttons.
+
+Send it like any template: `messageType: "template"`, `templateName`, `languageCode` and `variables` in the WhatsApp shape:
+
+| Variable                                             | What it fills                                                                                                           |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `body` parameters                                    | `{{1}}`, `{{2}}`, … in order, in every string of the template                                                           |
+| `header` parameter (`image` or `video` with `link`)  | Replaces the template's media for this message. Leave it out to send the template's own media                           |
+| `button` with `sub_type: "url"` and `index`          | The `{{1}}` at the end of the dynamic link at that position in `BUTTONS`. Other placeholders in a link take body values |
+| `carousel` with `cards[].card_index` and `variables` | Each card's `header` media and `button` link values, as above                                                           |
+
+```json
+{
+  "clientWaNumber": "919876543210",
+  "messageType": "template",
+  "templateName": "order_update",
+  "languageCode": "en",
+  "variables": [
+    {
+      "type": "header",
+      "parameters": [
+        {
+          "type": "image",
+          "image": { "link": "https://example.com/red-box.jpg" }
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "parameters": [
+        { "type": "text", "text": "Asha" },
+        { "type": "text", "text": "A-91" }
+      ]
+    },
+    {
+      "type": "button",
+      "sub_type": "url",
+      "index": 0,
+      "parameters": [{ "type": "text", "text": "A-91" }]
+    }
+  ]
+}
+```
+
+A dynamic link with no `button` value is filled from the `body` values, as other strings are. The campaign screen and the inbox ask for the same things: the media (the template's own is chosen until you change it), the body variables, and the link values.
+
+On an RCS business, your RCS template with that name and language is used; if there is none, the WhatsApp template of that name is rendered as described above.
 
 On a Route Mobile agent, message-level `suggestions` are delivered on text messages only; put chips inside the card for rich cards.
 
