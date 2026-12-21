@@ -14,13 +14,13 @@ Add **Rich Communication Services (RCS)** to your Heltar account as a business o
 
 Heltar supports two RCS gateways. Pick one per business:
 
-- **Route Mobile (RML)** — you provide the bot name and authentication token Route Mobile gave you.
+- **Route Mobile (RML)** — you provide the bot name and the username and password of your Route Mobile account; Heltar logs in for you.
 - **Google RCS for Business (RBM), direct** — you provide your RBM agent's id and a service-account key from the RBM developer console; Heltar calls Google's RBM API for you.
 
 Either way your existing send and receive flows (sync API, campaigns, templates, chatbots) start working for RCS automatically.
 
 > [!NOTE]
-> Estimated setup time: ~10 minutes. You'll need an RCS agent already provisioned — on Route Mobile (a `bot_name` and a JWT auth token) or on Google RCS (a launched agent, its agent id, and a service-account JSON key).
+> Estimated setup time: ~10 minutes. You'll need an RCS agent already provisioned — on Route Mobile (a `bot_name` and your Route Mobile account username and password) or on Google RCS (a launched agent, its agent id, and a service-account JSON key).
 
 ---
 
@@ -41,12 +41,17 @@ curl -X POST 'https://api.heltar.com/v1/api-keys' \
   -d '{
     "type": "route_mobile_rcs",
     "task": "rcs",
-    "key": "<RouteMobile JWT token>",
+    "key": "<Route Mobile account password>",
     "name": "RouteMobile RCS",
     "isActive": true,
-    "metadata": { "botName": "rml_jbm" }
+    "metadata": { "botName": "rml_jbm", "username": "<Route Mobile account username>" }
   }'
 ```
+
+- `metadata.username` and `key` are the username and password of the Route Mobile account that owns the bot. Heltar logs in with them and renews the login on its own (a Route Mobile login lasts one hour), so there is no token to paste or refresh.
+- Heltar logs in once while saving the key. If Route Mobile turns the username and password down, the call answers `400` with `Route Mobile login failed: ...` and nothing is saved.
+- The password is stored encrypted and never returned by `GET /v1/api-keys`.
+- A key saved earlier with a Route Mobile token and no `username` keeps working for as long as that token is valid. Save the username and password to stop depending on it.
 
 **Option B — Google RCS for Business (direct)**
 
@@ -127,7 +132,7 @@ POST https://api.heltar.com/v1/webhooks/rcs/<webhookToken>
 Both are **single global URLs** — no per-business setup. Inbound replies, delivery receipts, chip clicks, and media uploads all flow through automatically; the agent name in each event routes it to the right business.
 
 > [!TIP]
-> If you ever need to swap or rotate the Route Mobile token or the Google service-account key, just re-POST to `/v1/api-keys` with the same `botName` / `agentId` — Heltar updates the key in place. No need to delete first.
+> If you ever need to change the Route Mobile password or rotate the Google service-account key, just re-POST to `/v1/api-keys` with the same `botName` / `agentId` — Heltar updates the key in place. No need to delete first.
 
 ---
 
@@ -373,6 +378,9 @@ The business has an RCS agent. Connect the WhatsApp number to a different busine
 
 **`409 Conflict — RCS bot name 'X' is already registered to another business`**
 Another Heltar tenant has already saved an active key with the same `botName`. Confirm with Route Mobile that the bot really belongs to your account and ask the other tenant to remove their key.
+
+**`Route Mobile login failed: ...`**
+Route Mobile did not accept the username and password on the key, or the account is deactivated. The text after the colon is Route Mobile's own reason. Check the account on the Route Mobile portal and save the key again. After a refused login Heltar waits one minute before it logs in with the same username and password again; sends in that minute fail with the same message. A corrected password is used at once.
 
 **`No active Route Mobile RCS API key found for the business`** / **`No active Google RCS API key found for the business`**
 The send call ran before any key was saved. Re-check `GET /v1/api-keys` for an entry with `"task": "rcs"` and `"isActive": true`.
