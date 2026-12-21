@@ -253,7 +253,7 @@ Supported suggestions: `reply`, and `action` with one of `openUrlAction`, `dialA
 
 A link that ends in `{{1}}` (for example `https://example.com/t/{{1}}`) is a **dynamic link**: like a WhatsApp URL button, it takes its own value when you send. Point it at your link-tracker domain (`https://<your API or custom domain>/{{1}}`) and send the full destination URL as the value to get a short, click-tracked link.
 
-When you fetch an RCS template, `components` lists it in the WhatsApp template shape, so you can see what to fill: a `HEADER` (`IMAGE` or `VIDEO`) for the template's media, a `BODY` with its words and `{{N}}` placeholders, `BUTTONS` in order (a card's own chips first, then the message's chips), and for a carousel a `CAROUSEL` with each card's media and buttons.
+When you fetch an RCS template, `components` lists it in the WhatsApp template shape, so you can see what to fill: a `HEADER` (`IMAGE` or `VIDEO`, guessed from the link; `anyMedia: true` means you may send either) for the template's media, a `BODY` with its words and `{{N}}` placeholders, `BUTTONS` in order (a card's own chips first, then the message's chips), and for a carousel a `CAROUSEL` with each card's media and buttons.
 
 Send it like any template: `messageType: "template"`, `templateName`, `languageCode` and `variables` in the WhatsApp shape:
 
