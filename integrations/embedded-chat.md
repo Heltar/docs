@@ -124,9 +124,33 @@ If you'd rather place the chat in a fixed region (a side drawer) instead of a fl
 
 ---
 
+## 4. Choose the sites that can show the chat (recommended)
+
+By default any site can show the chat in a frame. List your CRM's address so only it can:
+
+1. Open **Settings → Embed Chat** and scroll to **Sites that can show this chat**.
+2. Type your CRM's address and press **Add**. You can paste a full address (`https://crm.example.com/deals/7`); only the site part is kept. Use `*.example.com` to allow every subdomain of a site.
+3. Press **Save**.
+
+| What you enter          | What it allows                                                        |
+| ----------------------- | --------------------------------------------------------------------- |
+| `crm.example.com`       | `https://crm.example.com` only                                        |
+| `https://*.example.com` | Every subdomain, such as `https://eu.example.com` (not `example.com`) |
+| `http://localhost:8080` | A local copy of your CRM, for testing                                 |
+
+- The list is for your whole organisation: it applies to every business in it.
+- Only the account owner or an admin can change it. Everyone else sees it read-only.
+- If your CRM shows the chat inside frames nested in each other, every page in the chain must be on the list.
+- Opening the `embedUrl` in its own tab, and the preview in **Settings → Embed Chat**, always work.
+- When a site that is not on the list opens the chat, the agent sees _"This chat cannot be shown on this site"_ instead of the conversation, and the `embedUrl` is used up. Add the site, then open a fresh `embedUrl`.
+- Do not set `referrerpolicy="no-referrer"` on the iframe. Some browsers then cannot tell which site the chat is in, and a list that is set refuses it.
+
+---
+
 ## Notes
 
 - **Short-lived.** The session expires after 24 hours (same as a dashboard login) and each `embedUrl` is consumed on first open — reopening after that needs a fresh one from step 2.
 - **Privacy.** The lead's phone number and the session token are never placed in the URL; only an opaque, single-use reference is.
 - **Theme.** Pass `theme: 'dark' | 'light'` (loader) or `&theme=dark|light` (iframe URL) to match your CRM's mode; otherwise the chat follows the agent's saved or OS preference.
+- **Allowed sites.** Set them in step 4; with none set, any site can show the chat.
 - **Sending rules.** WhatsApp's 24-hour window applies as usual — outside it, agents send an approved template, just like the dashboard.
