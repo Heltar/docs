@@ -750,7 +750,7 @@ The target is always the caller: there is no email in the body or path. An API k
 
 ## Business Access
 
-If your organisation has more than one WhatsApp number (business), each member has a list of the businesses they may open: `accessibleBusinessIds` in the member record. A member cannot switch to, or act on, a business that is not in their list, and a `?business_id=` swap on any API call is refused for them with `403 You do not have access to this business. Contact your account owner.`
+If your organisation has more than one WhatsApp number (business), each member has a list of the businesses they may open: `accessibleBusinessIds` in the member record. A member cannot switch to, or act on, a business that is not in their list, and a `?business_id=` swap on any API call is refused for them with `403 You do not have access to this business. Contact your account owner.` A member who has a business open when it is taken off their list is signed out of it, and signs in to one they still have.
 
 Both endpoints here are **`OWNER` only and dashboard session only**: an API key, or a signed-in member with any other role, receives `403 Only an OWNER can manage business access.` When inviting a member you can set the initial list with `accessibleBusinessIds` on [Invite a Team Member](#invite-a-team-member). Business IDs come from `GET /v1/business` (`data.id`) or from `GET /v1/business/account-status?scope=org` on the [Business](/docs/api/business) page.
 
