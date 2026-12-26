@@ -793,10 +793,10 @@ curl -X POST "{{API_URL}}/v1/chatbots/import" \
 
 ### Errors
 
-| Status | When                                                                               |
-| ------ | ---------------------------------------------------------------------------------- |
-| `400`  | `fileData` or `encryptionKey` missing or empty                                     |
-| `500`  | Wrong key, corrupted file, checksum mismatch, or an invalid flow definition inside |
+| Status | When                                                                                |
+| ------ | ----------------------------------------------------------------------------------- |
+| `400`  | `fileData` or `encryptionKey` missing or empty, or a model inside is not a model ID |
+| `500`  | Wrong key, corrupted file, checksum mismatch, or an invalid flow definition inside  |
 
 ---
 
@@ -1430,10 +1430,10 @@ curl -X POST "{{API_URL}}/v1/chatbots/results/ai" \
 
 ### Errors
 
-| Status | When                                                                                                          |
-| ------ | ------------------------------------------------------------------------------------------------------------- |
-| `400`  | `clientWaNumbers` empty or invalid, `outputFormat` missing `name` or `schema`, `concurrency` outside `1`-`50` |
-| `403`  | API key lacks `chatbots:write`                                                                                |
+| Status | When                                                                                                                           |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `400`  | `clientWaNumbers` empty or invalid, `outputFormat` missing `name` or `schema`, unknown `model`, `concurrency` outside `1`-`50` |
+| `403`  | API key lacks `chatbots:write`                                                                                                 |
 
 ---
 
@@ -1608,10 +1608,10 @@ curl -X POST "{{API_URL}}/v1/chatbots/extract-pdf" \
 
 ### Errors
 
-| Status | When                                    |
-| ------ | --------------------------------------- |
-| `400`  | `fileData` missing or larger than 50 MB |
-| `403`  | API key lacks `chatbots:write`          |
+| Status | When                                                        |
+| ------ | ----------------------------------------------------------- |
+| `400`  | `fileData` missing or larger than 50 MB, or unknown `model` |
+| `403`  | API key lacks `chatbots:write`                              |
 
 ---
 
