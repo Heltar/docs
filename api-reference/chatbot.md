@@ -1342,7 +1342,7 @@ description: Analyse the recent WhatsApp conversation of one or more contacts wi
 
 ## Body Parameters
 
-- clientWaNumbers: array [required] - Entries of `{ "clientWaNumber": string, "botResultId": number }`. At least one. When `botResultId` is given, that result row is updated with the output
+- clientWaNumbers: array [required] - Entries of `{ "clientWaNumber": string, "botResultId": number }`. At least one. When `botResultId` is given, that result row is updated with the output; it must be a result of one of this business's contacts
 - outputFormat: object [required] - `{ "name": string, "strict": boolean, "schema": object }`. `schema` is a JSON Schema object (`type`, `properties`, `required`, `additionalProperties`). `strict` defaults to `true`
 - systemPrompt: string - Instructions for the analysis
 - model: string - Model ID (default `gpt-5-nano`)
@@ -1352,7 +1352,7 @@ description: Analyse the recent WhatsApp conversation of one or more contacts wi
 - maxTokens: number - Maximum output tokens
 - reasoningEffort: string - `default`, `none`, `minimal`, `low`, `medium`, `high`, `xhigh`
 - verbosity: string - `low`, `medium`, `high`
-- chatbotId: string - Save these settings as the bot's `resultConfig` so the dashboard can rerun them
+- chatbotId: string - Save these settings as the bot's `resultConfig` so the dashboard can rerun them. A bot of your own org, otherwise `404`
 - concurrency: number - Contacts processed at the same time, `1` to `50` (default 50)
 
 ```request
