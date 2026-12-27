@@ -288,7 +288,7 @@ curl -X GET "{{API_URL}}/v1/link-tracker?limit=100&cursor=98764" \
 
 ## Link Domains
 
-Set up your own branded link domain over the API instead of the dashboard. The flow is the same as in the [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain) guide: register the domain, add the DNS record the list returns, and poll the list until the domain is `live`.
+Set up your own branded link domain over the API instead of the dashboard. The flow is the same as in the [Custom Domain for Link Tracker](/docs/guides/link-tracker-custom-domain) guide: register the domain, add the DNS record the list returns, and poll the list until the domain is `live`. A link domain opens only the links of your own account.
 
 :::api
 method: POST
