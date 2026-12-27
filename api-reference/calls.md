@@ -1048,11 +1048,12 @@ curl -X DELETE "{{API_URL}}/v1/sip/teardown" \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-| Status | `errorMessage`                             | Cause                                                                                    |
-| ------ | ------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| 400    | Validation error                           | Unknown `provider`/`transport`, empty `address`, or an extra field (the body is strict). |
-| 404    | `No SIP configuration found`               | Teardown called with no SIP configuration stored.                                        |
-| 403    | `API key does not have the required scope` | Key created with a per-resource scope instead of Full access.                            |
+| Status | `errorMessage`                                       | Cause                                                                                                              |
+| ------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 400    | Validation error                                     | Unknown `provider`/`transport`, empty `address`, or an extra field (the body is strict).                           |
+| 404    | `No SIP configuration found`                         | Teardown called with no SIP configuration stored.                                                                  |
+| 409    | `+<number> is already used by another business, ...` | The number is another account's WhatsApp number, or another business has its phone line on it. Nothing is changed. |
+| 403    | `API key does not have the required scope`           | Key created with a per-resource scope instead of Full access.                                                      |
 
 ---
 
