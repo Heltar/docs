@@ -150,6 +150,7 @@ By default any site can show the chat in a frame. List your CRM's address so onl
 ## Notes
 
 - **Short-lived.** The session expires after 24 hours (same as a dashboard login) and each `embedUrl` is consumed on first open — reopening after that needs a fresh one from step 2.
+- **One lead per session.** A session reads, sends to and hears only the lead it was created for. For another lead, create another session; two can be open side by side.
 - **Privacy.** The lead's phone number and the session token are never placed in the URL; only an opaque, single-use reference is.
 - **Theme.** Pass `theme: 'dark' | 'light'` (loader) or `&theme=dark|light` (iframe URL) to match your CRM's mode; otherwise the chat follows the agent's saved or OS preference.
 - **Allowed sites.** Set them in step 4; with none set, any site can show the chat.
