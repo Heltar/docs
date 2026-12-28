@@ -56,7 +56,7 @@ Response:
 
 - `clientWaNumber` — the lead's WhatsApp number (any of `919999999999`, `+91 99999 99999` — it's normalised). **This is the only required field.**
 - `agentEmail` _(optional)_ — the email of the agent opening the chat. When it matches a team member in your business, the session is **attributed to that agent** — replies send under their name and the session shows up under them in your active-sessions list. Omit it (or pass an email that isn't a team member) for a plain business-level session.
-- `encrypt` _(optional, default `true`)_ — when `true`, the lead's number never reaches the browser: every API/realtime payload carries an opaque, per-conversation reference instead, so your agents can chat without seeing the actual phone number. Set `"encrypt": false` only if you explicitly want the real number visible in the panel.
+- `encrypt` _(optional, default `true`)_ — when `true`, the lead's number never reaches the browser: every API/realtime payload carries an opaque, per-conversation reference instead, so your agents can chat without seeing the actual phone number. Message and call ids are references too, and the number is covered wherever a message or one of the lead's own fields spells it out. Set `"encrypt": false` only if you explicitly want the real number visible in the panel.
 - `ui` _(optional)_ — per-session panel options. Everything is opt-in; omit `ui` (or any field) to keep today's behaviour. Because you mint a fresh session each time an agent opens a lead, you control all of this per open:
   - `sessionExpiredText` — free text (1–200 chars), shown **verbatim** in place of the **Send template** button whenever the 24-hour reply window is closed for this session. Any wording, any language. Typical use: your CRM already triggered the template automatically, so instead of prompting agents to send another one you show "Please wait while the customer replies". A customer reply reopens the normal composer automatically.
   - `hideCallButton` — `true` hides the call button in the panel header.
@@ -150,6 +150,7 @@ By default any site can show the chat in a frame. List your CRM's address so onl
 ## Notes
 
 - **Short-lived.** The session expires after 24 hours (same as a dashboard login) and each `embedUrl` is consumed on first open — reopening after that needs a fresh one from step 2.
+- **One lead per session.** A session reads, sends to and hears only the lead it was created for. For another lead, create another session; two can be open side by side.
 - **Privacy.** The lead's phone number and the session token are never placed in the URL; only an opaque, single-use reference is.
 - **Theme.** Pass `theme: 'dark' | 'light'` (loader) or `&theme=dark|light` (iframe URL) to match your CRM's mode; otherwise the chat follows the agent's saved or OS preference.
 - **Allowed sites.** Set them in step 4; with none set, any site can show the chat.
