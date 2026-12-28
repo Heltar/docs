@@ -160,6 +160,8 @@ Each entry in `messages` is one recipient:
 | `variables`      | array  | No       | Template components to fill in, in the same shape as a template message: objects with `type` (`header`, `body`, `button`, `limited_time_offer` or `carousel`) and `parameters`. See [Template Message](/docs/api/messages#template-message) for every component type |
 | `integrations`   | array  | No       | Tracking IDs or custom data for third-party platforms and webhooks. See [Third-Party Integrations](#third-party-integrations)                                                                                                                                        |
 
+An entry of `messages` that repeats an earlier one in full (the same number, `variables` and `integrations`) is sent and counted once, so `statsTotal` can be lower than the length of your list. The same number with other values is a message of its own. A recipient file is sent as it is: leave repeats out of it before you upload it.
+
 The call returns once every recipient has been queued. `data.campaign` is the new campaign with all of its recipients still waiting (`statsWait` equals `statsTotal`); the counts move as messages are sent and WhatsApp reports delivery. Track them with `GET /v1/campaigns/get-one/:id` or through [webhooks](/docs/api/webhooks).
 
 `data.messagesResponse.success` is keyed by each recipient's **position in your `messages` array** (`"0"`, `"1"`, ...) and echoes the recipient back. Because sending happens in the background, `fail` is empty here; per-recipient failures show up in `GET /v1/campaigns/:id` with a `failureReason`.
