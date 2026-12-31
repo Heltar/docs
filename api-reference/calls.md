@@ -641,7 +641,7 @@ curl -X GET "{{API_URL}}/v1/calls?limit=50&page=1" \
 | `status`         | `received` for inbound calls; the outbound record status (`waiting`, `delivered`, `failed`, ...) otherwise.                                  |
 | `direction`      | `USER_INITIATED`, `BUSINESS_INITIATED`, or `UNKNOWN`.                                                                                        |
 | `callEvents`     | Timeline of events: `initiate` / `connect` / `terminate` with `status`, `startTime`, `endTime`, `duration` and `failureReason` when present. |
-| `duration`       | Seconds. The recording length once the recording is processed; otherwise the duration reported by WhatsApp. `null` for missed calls.         |
+| `duration`       | Seconds of talk time, from pickup to hang-up. When no talk time is known, the recording length. `null` when the call was not answered.       |
 | `callType`       | `incoming`, `outgoing`, or `missed` (inbound with no duration).                                                                              |
 | `phoneNumberId`  | Your WhatsApp business phone number id.                                                                                                      |
 | `awsLink`        | Recording URL, or `null` when no recording exists.                                                                                           |
