@@ -546,6 +546,8 @@ description: Day-wise billable volume and cost by country and category, AI usage
 
 `volumeSource` tells you how billable volume was counted for your account: `standard` counts messages from `sent` onwards, `conservative` counts messages from `delivered` onwards.
 
+`whatsappNotChargedCount` is present only when WhatsApp messages of one or more businesses in the response are not charged on your bill. For those businesses `volume` and `cost` are `0`, while `sentCount`, `deliveredCount` and `failedCount` still show the real traffic.
+
 **Currency.** Every amount is in `currency`, your organisation's billing currency — the currency your bills are in.
 
 **AI usage.** `aiUsage.rows` is one row per model for the whole period and `aiUsage.dailyRows` the same split by day; `model` is `null` for usage recorded without a model name. AI is priced in USD: `totalCost` is `totalCostUsd` converted to `currency` at `usdExchangeRate`. If the exchange rate cannot be read at that moment, `usdExchangeRate` and `totalCost` are `null` (unknown, never estimated) while there is AI usage to convert.
