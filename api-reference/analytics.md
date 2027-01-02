@@ -546,7 +546,7 @@ description: Day-wise billable volume and cost by country and category, AI usage
 
 `volumeSource` tells you how billable volume was counted for your account: `standard` counts messages from `sent` onwards, `conservative` counts messages from `delivered` onwards.
 
-`whatsappNotChargedCount` is present only when WhatsApp messages of one or more businesses in the response are not charged on your bill. For those businesses `volume` and `cost` are `0`, while `sentCount`, `deliveredCount` and `failedCount` still show the real traffic.
+`whatsappCharged` is `false` when the business's WhatsApp messages are not charged on your bill, and absent when they are. For such a business `volume`, `unitPrice` and `cost` are `0`, while `sentCount`, `deliveredCount` and `failedCount` still show the real traffic. With `scope=org` the field is on that business's entry in `businesses`, not at the top level.
 
 **Currency.** Every amount is in `currency`, your organisation's billing currency — the currency your bills are in.
 
@@ -698,6 +698,8 @@ This view covers template messages only; `SERVICE` messages are billed in [Cost 
 
 > [!IMPORTANT]
 > This view is an estimate built from the messages the platform sent. Meta does not report volume per template, so it cannot be reconciled with your invoice line by line; use `GET /v1/templates/cost-analytics` for the exact figures. Because each `countryRows` entry is rounded on its own, summing them can differ from the matching `rows` entry by a paisa or two.
+
+`whatsappCharged` is `false` when the business's WhatsApp messages are not charged on your bill, and absent when they are. Its `unitPrice` and `estimatedCost` are then `0`, while the counts still show the real traffic. With `scope=org` the field is on each `rows` and `countryRows` entry of that business, not at the top level.
 
 **Organisation scope.** With `scope=org` every `rows` and `countryRows` entry carries `businessId`, `businessName` and `phone`. Each business's templates are kept as separate rows and priced at that business's own rates, and `totalEstimatedCost` is the sum across businesses. Org scope requires access to every business in the organisation and returns `403` otherwise.
 
